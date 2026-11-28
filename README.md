@@ -72,11 +72,11 @@ From the latest `npm run compare-oracle` (`reports/oracle-report.md`):
 - Exact matches (both ratings identical): 15,150
 - Winner agreement: 100.00% (target >= 98%)
 - Median rating difference: 0 (target <= 25)
-- Form changes (`tests/fixtures/form-change-oracle.json`): 2,700 Mimikyu/Morpeko/Cramorant cases against corrected PvPoke and 1,782 Mimikyu/Cramorant cases against unmodified PvPoke, all exact. Cramorant is checked with its ranking moveset (Peck / Surf / Fly) only; Dive movesets are unit-tested.
+- Form changes (`tests/fixtures/form-change-oracle.json`): 1,809 Minior cases (against the top 100 and itself, Minior on either side), 2,700 Mimikyu/Morpeko/Cramorant cases against corrected PvPoke and 1,782 Mimikyu/Cramorant cases against unmodified PvPoke, all exact. Cramorant is checked with its ranking moveset (Peck / Surf / Fly) only; Dive movesets are unit-tested.
 - Matchup matrix: `simulateCell` reproduces every one of the 15,150 oracle cases exactly (`tests/matrixCell.test.ts`).
 
 ## Known exclusions
-- Mimikyu (Disguise), Morpeko (Hunger Switch) and Cramorant (Gulp Missile) are supported. Morpeko switches form on every charged move, as in the game. PvPoke leaves it in Hangry, so Morpeko results differ from pvpoke.com (ADR 0003).
+- Mimikyu (Disguise), Morpeko (Hunger Switch), Cramorant (Gulp Missile) and Minior (Shields Down) are supported. Minior starts as Meteor, using PvPoke's level formula for Meteor's attack and defense, and turns into Core below half HP. Morpeko switches form on every charged move, as in the game. PvPoke leaves it in Hangry, so Morpeko results differ from pvpoke.com (ADR 0003).
 - Aegislash and other form changers are not supported; the engine rejects them with a typed error.
 - Known differences from the real game, fixed and open, are listed in `docs/known-game-differences.md`.
 - Mega Pokémon are not supported.

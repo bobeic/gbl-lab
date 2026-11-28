@@ -83,6 +83,18 @@ export function resolveTurn(
     events.push({ kind: 'formChange', turn: state.turn, side, from, to });
   };
 
+  // PvPoke Battle.js:1643-1671: after any hit, a defender under its rule's HP share changes form (Minior Meteor -> Core).
+  // The animation resets both cooldowns like a charged move (Battle.js:548); its 5s only moves PvPoke's 240s time limit.
+  let formAnimation = false;
+  const changeFormOnHp = (side: Side): void => {
+    const rule = formOf(combatants[side], sides[side].formId).formChange;
+    if (rule?.trigger !== 'hp' || rule.amount === null || rule.alternativeFormId === null) return;
+    if (sides[side].hp > 0 && sides[side].hp / combatants[side].stats.hp < rule.amount) {
+      changeForm(side, rule.alternativeFormId);
+      formAnimation = true;
+    }
+  };
+
   for (const side of SIDES) {
     const action = actions[side];
     if (!action) continue;
@@ -100,7 +112,7 @@ export function resolveTurn(
       chargedIndex = action.index;
       cooldowns[side] += TURN_MS;
       // PvPoke Battle.getTurnAction (Battle.js:771-778): charged +10, +1 for higher raw attack (CMP)
-      priority = 10 + (combatants[side].stats.atk > combatants[other(side)].stats.atk ? 1 : 0);
+      priority = 10 + (active(side).stats.atk > active(other(side)).stats.atk ? 1 : 0);
     }
     queue.push({ type: action.type, actor: side, turn: state.turn, chargedIndex, priority });
   }
@@ -141,6 +153,7 @@ export function resolveTurn(
       const hp = Math.max(0, sides[op].hp - damage);
       sides[op] = { ...sides[op], hp, faintSource: hp <= 0 ? 'fast' : sides[op].faintSource };
       events.push({ kind: 'fast', turn: state.turn, side: me, moveId: move.id, damage, energyGained: move.energyGain });
+      changeFormOnHp(op);
     } else if (act.type === 'charged') {
       const idx = act.chargedIndex;
       const move = act.extraMove ?? attacker.chargedMoves[idx]!;
@@ -213,10 +226,11 @@ export function resolveTurn(
         && !shielded && !move.tags.includes('instant')) {
         changeForm(op, defenderRule.alternativeFormId);
       }
+      changeFormOnHp(op);
     }
   }
 
-  if (chargedUsed > 0) {
+  if (chargedUsed > 0 || formAnimation) {
     sides[0] = { ...sides[0], cooldownMs: TURN_MS };
     sides[1] = { ...sides[1], cooldownMs: TURN_MS };
   }

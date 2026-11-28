@@ -328,6 +328,18 @@ export function decide(state: BattleState, me: Side, trace?: string[]): PolicyDe
     }
   }
 
+  // PvPoke ActionLogic.js:254-258: if opponent is Minior Meteor, hold onto energy for as long as possible until it changes form
+  if (opponent.form.id === 'minior_meteor' && 100 - poke.s.energy >= poke.fastMove.energyGain && turnsToLive > poke.fastMove.turns) {
+    log(() => " is saving its energy for an opponent's weaker form.");
+    return done(FAST);
+  }
+
+  // PvPoke ActionLogic.js:260-264: if Minior Meteor, hold onto energy for as long as possible until it changes form
+  if (poke.form.id === 'minior_meteor' && 100 - poke.s.energy >= poke.fastMove.energyGain && turnsToLive > poke.fastMove.turns) {
+    log(() => ' is saving its energy for its high attack form.');
+    return done(FAST);
+  }
+
   // PvPoke ActionLogic.js:254-363: optimize move timing to reduce free turns
   if (poke.c.settings.optimizeMoveTiming) {
     let targetCooldown = 500; // Look to throw moves when opponent is at this cooldown or lower
