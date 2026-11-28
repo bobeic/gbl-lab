@@ -88,7 +88,7 @@ describe('loadGameData', () => {
       type: 'set', trigger: 'charged_move_damage', effect: 'protect', moveId: 'ANY', alternativeFormId: 'medicham', resetOnSwitch: false,
     };
     expect(loadGameData(raw).species.get('medicham')?.formChange).toEqual({
-      trigger: 'charged_move_damage', effect: 'protect', moveId: 'ANY', moveIds: null, alternativeFormId: 'medicham', resetOnSwitch: false,
+      trigger: 'charged_move_damage', effect: 'protect', moveId: 'ANY', moveIds: null, alternativeFormId: 'medicham', resetOnSwitch: false, amount: null,
     });
   });
 
@@ -104,13 +104,13 @@ describe('loadGameData', () => {
   it('reads Mimikyu and Morpeko form changes, with the Morpeko correction applied', () => {
     const gd = loadDefaultGameData();
     expect(gd.species.get('mimikyu')?.formChange).toEqual({
-      trigger: 'charged_move_damage', effect: 'protect', moveId: 'ANY', moveIds: null, alternativeFormId: 'mimikyu_busted', resetOnSwitch: false,
+      trigger: 'charged_move_damage', effect: 'protect', moveId: 'ANY', moveIds: null, alternativeFormId: 'mimikyu_busted', resetOnSwitch: false, amount: null,
     });
     expect(gd.species.get('mimikyu_busted')?.released).toBe(false);
     expect(gd.species.get('morpeko_full_belly')?.formChange?.alternativeFormId).toBe('morpeko_hangry');
     // PvPoke's gamemaster has no rule on morpeko_hangry; FORM_CHANGE_CORRECTIONS adds the switch back (ADR 0003).
     expect(gd.species.get('morpeko_hangry')?.formChange).toEqual({
-      trigger: 'charged_move', effect: null, moveId: 'ANY', moveIds: null, alternativeFormId: 'morpeko_full_belly', resetOnSwitch: true,
+      trigger: 'charged_move', effect: null, moveId: 'ANY', moveIds: null, alternativeFormId: 'morpeko_full_belly', resetOnSwitch: true, amount: null,
     });
   });
 

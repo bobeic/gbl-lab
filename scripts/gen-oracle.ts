@@ -102,8 +102,18 @@ function formChangeCases(harness: PvpokeHarness, meta: OracleMon[], speciesId: s
 
 const top100 = metaSpecies(gd, 100);
 const unmodified = loadPvpoke('unmodified');
+// Minior ranks outside the top 100, so its ranking moveset is read directly. It is checked on both sides
+// because PvPoke's battle-start form change sees the opponent differently on side 0 and side 1 (Battle.js:242-252).
+const glRankings: RankingRow[] = JSON.parse(readFileSync('data/rankings-1500.json', 'utf8'));
+const miniorRow = glRankings.find((r) => r.speciesId === 'minior_core');
+if (!miniorRow) throw new Error('minior_core is not in the Great League rankings');
+const minior: OracleMon = { speciesId: 'minior_core', moveset: [...miniorRow.moveset] };
 const formChange = {
   upstream,
+  minior: [
+    ...formChangeCases(pvpoke, [minior], 'minior_core', [...top100, minior]), // includes the Minior mirror
+    ...top100.flatMap((opp) => formChangeCases(pvpoke, [opp], opp.speciesId, [minior])),
+  ],
   corrected: [
     ...formChangeCases(pvpoke, top100, 'mimikyu', top100),
     ...formChangeCases(pvpoke, top100, 'morpeko_full_belly', top100),

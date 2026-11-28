@@ -59,6 +59,7 @@ function parseFormChange(raw: unknown, id: string): FormChange {
     moveIds: raw.moveIDs === undefined ? null : strArray(raw, 'moveIDs', ctx, true),
     alternativeFormId: optStr(raw, 'alternativeFormId', ctx),
     resetOnSwitch: raw.resetOnSwitch === undefined ? false : bool(raw, 'resetOnSwitch', ctx),
+    amount: raw.amount === undefined ? null : num(raw, 'amount', ctx),
   };
 }
 
