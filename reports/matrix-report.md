@@ -1,16 +1,15 @@
 # Matchup matrix report
 
-Generated 2026-11-17 by `npm run gen-matrix` from PvPoke commit `d02018eb6bfc4a041cca69d7bc9de0d5179a8365`.
+Generated 2026-11-28 by `npm run gen-matrix` from PvPoke commit `d02018eb6bfc4a041cca69d7bc9de0d5179a8365`.
 
 - Meta size: 150
 - Simulations: 202500
-- Elapsed: 42.7 s
-- Mirror mismatches (off by more than 1): 59
+- Elapsed: 44.7 s
+- Mirror mismatches (off by more than 1): 101
 
 ## Excluded (unsupported) before the meta was full
 
 - aegislash_shield: UnsupportedPokemonError: aegislash_shield: form change (activate_charged -> aegislash_blade) is not modelled yet
-- minior_core: UnsupportedPokemonError: minior_core: form change (battle_start -> minior_meteor) is not modelled yet
 
 ## Mirror mismatches (first 20)
 
@@ -22,6 +21,9 @@ a's rating vs b at shields sa-sb, and b's rating vs a at sb-sa. These should add
 | cramorant | cramorant | 0-1 | 492 | 757 |
 | cramorant | cramorant | 0-2 | 246 | 757 |
 | cramorant | cramorant | 2-2 | 654 | 654 |
+| corsola_galarian | minior_core | 1-1 | 586 | 410 |
+| corsola_galarian | minior_core | 2-1 | 859 | 136 |
+| corsola_galarian | minior_core | 2-2 | 510 | 485 |
 | florges | florges | 0-1 | 309 | 722 |
 | florges | florges | 1-1 | 550 | 550 |
 | sableye_shadow | sableye_shadow | 0-1 | 500 | 744 |
@@ -30,11 +32,8 @@ a's rating vs b at shields sa-sb, and b's rating vs a at sb-sa. These should add
 | sableye_shadow | sableye | 1-0 | 568 | 480 |
 | thievul | thievul | 0-0 | 547 | 547 |
 | thievul | thievul | 1-1 | 527 | 527 |
-| rillaboom | rillaboom | 0-0 | 546 | 546 |
-| rillaboom | rillaboom | 0-1 | 399 | 666 |
-| rillaboom | rillaboom | 0-2 | 279 | 767 |
-| rillaboom | rillaboom | 1-1 | 523 | 523 |
-| rillaboom | rillaboom | 1-2 | 414 | 624 |
-| rillaboom | dusclops_shadow | 2-2 | 337 | 449 |
-| electrode_hisuian | pelipper | 0-0 | 726 | 213 |
-| forretress_shadow | forretress_shadow | 1-1 | 519 | 519 |
+| dunsparce | minior_core | 1-1 | 532 | 459 |
+| dunsparce | minior_core | 1-2 | 532 | 459 |
+| dunsparce | minior_core | 2-1 | 836 | 154 |
+| dunsparce | minior_core | 2-2 | 836 | 154 |
+| umbreon | minior_core | 0-0 | 740 | 256 |
