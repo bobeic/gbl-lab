@@ -88,6 +88,11 @@ export function wouldShieldViews(
 
   // PvPoke ActionLogic.js:1238-1242 skipped: Aegislash shield form (Aegislash unsupported).
 
+  // PvPoke ActionLogic.js:1254-1258: save shields in Minior Meteor form to protect Core form
+  if (defender.form.id === 'minior_meteor' && damage * 2 < defender.s.hp) {
+    useShield = false;
+  }
+
   // PvPoke ActionLogic.js:1244-1248: save shields in Cramorant gulping or gorging form to trigger Gulp Missile against weak moves
   if ((defender.form.id === 'cramorant_gulping' || defender.form.id === 'cramorant_gorging') && damage * 2.2 < defender.s.hp) {
     useShield = false;

@@ -64,7 +64,7 @@ export interface DefaultIvs {
 
 /** PvPoke's formChange block, kept close to the raw data so unsupported triggers can be named in errors. */
 export interface FormChange {
-  /** PvPoke trigger, e.g. 'charged_move', 'charged_move_damage', 'none', 'activate_charged', 'activate_shield'. */
+  /** PvPoke trigger, e.g. 'charged_move', 'charged_move_damage', 'none', 'battle_start', 'hp', 'activate_charged', 'activate_shield'. */
   readonly trigger: string;
   /** Extra behaviour, e.g. 'protect' for Mimikyu's Disguise; null when absent. */
   readonly effect: string | null;
@@ -75,6 +75,8 @@ export interface FormChange {
   /** The form this rule switches to, 'variable' (Cramorant), or null. */
   readonly alternativeFormId: string | null;
   readonly resetOnSwitch: boolean;
+  /** HP share below which an 'hp' trigger fires (Minior Meteor: 0.5); null when absent. */
+  readonly amount: number | null;
 }
 
 export interface Species {

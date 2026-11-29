@@ -119,9 +119,15 @@ export function createBattle(combatants: readonly [Combatant, Combatant], setup:
     clampStage(c.species.nativeStatBuffs[1], rules.maxBuffStages),
   ] as const);
 
+  // PvPoke Battle.start (Battle.js:242-252) resets side 0 and applies its battle_start form change (Minior Meteor)
+  // before resetting side 1, so side 0's move damage sees side 1's start form and side 1's sees side 0's new form.
+  // ponytail: the new form's nativeStatBuffs are not added; no battle_start form has any.
+  const formIds = [combatants[0].startFormId, combatants[1].startFormId];
   const side = (i: Side): SideState => {
-    const me = combatants[i];
-    const opp = combatants[other(i)];
+    const rule = formOf(combatants[i], formIds[i]!).formChange;
+    if (rule?.trigger === 'battle_start' && rule.alternativeFormId !== null) formIds[i] = rule.alternativeFormId;
+    const me = withForm(combatants[i], formIds[i]!);
+    const opp = withForm(combatants[other(i)], formIds[other(i)]!);
     const dmg = (move: Combatant['fastMove'] | Combatant['chargedMoves'][number]): number =>
       moveDamage(me, buffs[i]![0], opp, buffs[other(i)]![1], move, rules.buffDivisor);
     const charged = me.chargedMoves.map(dmg);
@@ -134,20 +140,22 @@ export function createBattle(combatants: readonly [Combatant, Combatant], setup:
       faintSource: 'none',
       buffMeters: me.chargedMoves.map((m) => initialMeter(m.buffs?.chance)),
       lastDamage: { fast: dmg(me.fastMove), charged },
-      formId: me.startFormId,
+      formId: formIds[i]!,
       moveOrderBasis: charged,
     };
   };
 
+  const sides: [SideState, SideState] = [side(0), side(1)];
+  const atk = (i: Side): number => withForm(combatants[i], formIds[i]!).stats.atk;
   return {
     combatants,
-    sides: [side(0), side(1)],
+    sides,
     rules,
     turn: 1,
     queue: [],
     chargedLastTurn: false,
-    // PvPoke Battle.js:255-258: also on in a Cramorant mirror
-    usePriority: combatants[0].stats.atk !== combatants[1].stats.atk
+    // PvPoke Battle.js:254-259: compared after battle-start form changes; also on in a Cramorant mirror
+    usePriority: atk(0) !== atk(1)
       || (combatants[0].species.id === 'cramorant' && combatants[1].species.id === 'cramorant'),
     over: false,
   };
