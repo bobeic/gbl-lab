@@ -1,10 +1,10 @@
 # Matchup matrix report
 
-Generated 2026-11-28 by `npm run gen-matrix` from PvPoke commit `d02018eb6bfc4a041cca69d7bc9de0d5179a8365`.
+Generated 2026-11-29 by `npm run gen-matrix` from PvPoke commit `797820327642f49deb8e9706492090ccac680bc7`.
 
 - Meta size: 150
 - Simulations: 202500
-- Elapsed: 44.7 s
+- Elapsed: 49.6 s
 - Mirror mismatches (off by more than 1): 101
 
 ## Excluded (unsupported) before the meta was full
