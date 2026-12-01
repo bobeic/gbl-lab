@@ -12,7 +12,7 @@ const app = loadAppData(JSON.parse(JSON.stringify(file)));
 
 describe('buildAppDataFile / loadAppData', () => {
   it('keeps every ranked species in rank order', () => {
-    expect(app.ranked).toHaveLength(1156);
+    expect(app.ranked).toHaveLength(1157);
     expect(app.ranked[0]!.rank).toBe(0);
     expect(app.ranked[1152]!.rank).toBe(1152);
   });
@@ -68,6 +68,10 @@ describe('buildAppDataFile / loadAppData', () => {
 
   it('rejects a file without the expected shape', () => {
     expect(() => loadAppData({})).toThrow(GameDataError);
+  });
+
+  it('drops PvPoke\'s "none" placeholder from a ranking moveset', () => {
+    expect(app.byId.get('pyukumuku')?.moveset).toEqual(['SOAK', 'MIRROR_COAT']);
   });
 
   it('rejects a ranking row with an empty moveset', () => {
