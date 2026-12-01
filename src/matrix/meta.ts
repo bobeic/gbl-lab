@@ -31,7 +31,8 @@ export interface Meta {
 }
 
 function rowMoveset(row: RankingRow): readonly [string, ...string[]] {
-  const ms = row.moveset as unknown;
+  // PvPoke pads a one-charged-move moveset with "none" (e.g. Pyukumuku).
+  const ms = Array.isArray(row.moveset) ? (row.moveset as unknown[]).filter((m) => m !== 'none') : (row.moveset as unknown);
   if (!Array.isArray(ms) || ms.length < 2 || ms.some((m) => typeof m !== 'string' || m === '')) {
     throw new GameDataError(`${row.speciesId}: malformed ranking moveset ${JSON.stringify(ms)}`);
   }

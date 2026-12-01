@@ -471,6 +471,18 @@ export function decide(state: BattleState, me: Side, trace?: string[]): PolicyDe
   const bestCycleDamage = bestChargedDamage + fastDamage * Math.ceil(bestChargedMove.energy / poke.fastMove.energyGain);
   let minimumCycleThreshold = 2;
 
+  // PvPoke ActionLogic.js:403-421: if it will take multiple best Charged Attacks to KO, prefer a self buffing move if available
+  if (poke.activeChargedMoves.length > 1 && !bestChargedMove.selfBuffing
+    && opponent.s.hp / bestChargedDamage > 1 && opponent.s.hp / bestCycleDamage > 0.8) {
+    const selfBuffMove = poke.activeChargedMoves.find((m) => m !== bestChargedMove && m.selfBuffing && m.energy <= poke.s.energy);
+
+    log(() => ' is considering self buffing moves');
+
+    if (selfBuffMove && poke.dpeOf(selfBuffMove) / poke.dpeOf(bestChargedMove) > 0.6 && selfBuffMove.energy - bestChargedMove.energy <= 10) {
+      return done({ type: 'charged', index: poke.indexOf(selfBuffMove) });
+    }
+  }
+
   // Prefer non-debuffing moves when it will take multiple to KO
   if (bestChargedMove.selfDebuffing && bestChargedMove.energy > fastestChargedMove.energy
     && poke.dpeOf(bestChargedMove) / poke.dpeOf(fastestChargedMove) < 2) {

@@ -64,8 +64,10 @@ export function loadFormats(file: unknown): Readonly<Record<FormatId, AppData>> 
       if (!isRecord(row) || typeof row.speciesId !== 'string' || typeof row.speciesName !== 'string') {
         throw new GameDataError(`app data ${format.id} rankings[${rank}]: expected speciesId and speciesName strings`);
       }
-      if (!validMoveset(row.moveset)) throw new GameDataError(`${row.speciesId}: malformed ranking moveset ${JSON.stringify(row.moveset)}`);
-      return { speciesId: row.speciesId, name: row.speciesName, rank, moveset: row.moveset };
+      // PvPoke pads a one-charged-move moveset with "none" (e.g. Pyukumuku).
+      const moveset = Array.isArray(row.moveset) ? row.moveset.filter((m) => m !== 'none') : row.moveset;
+      if (!validMoveset(moveset)) throw new GameDataError(`${row.speciesId}: malformed ranking moveset ${JSON.stringify(row.moveset)}`);
+      return { speciesId: row.speciesId, name: row.speciesName, rank, moveset };
     });
     return [format.id, { format, gd, ranked, byId: new Map(ranked.map((r) => [r.speciesId, r])) }];
   });
