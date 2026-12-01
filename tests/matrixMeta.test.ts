@@ -24,6 +24,11 @@ describe('buildMeta', () => {
     expect(m.cp).toBe(built.cp);
   });
 
+  it('drops PvPoke\'s "none" placeholder from a one-charged-move moveset', () => {
+    expect(row('pyukumuku').moveset).toEqual(['SOAK', 'MIRROR_COAT', 'none']);
+    expect(buildMeta(gd, [row('pyukumuku')], 1).entries[0]!.moveset).toEqual(['SOAK', 'MIRROR_COAT']);
+  });
+
   it('excludes unsupported Pokémon and records why', () => {
     const meta = buildMeta(gd, [row('aegislash_shield'), row('melmetal'), row('azumarill')], 2);
     expect(meta.entries.map((e) => e.speciesId)).toEqual(['melmetal', 'azumarill']);

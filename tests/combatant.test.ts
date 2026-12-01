@@ -39,6 +39,12 @@ describe('buildCombatant', () => {
       .toThrow(new GameDataError('medicham cannot learn fast move BUBBLE'));
   });
 
+  it('lets shadow-eligible species learn Return, as PvPoke adds it to their pool', () => {
+    expect(() => buildCombatant(gd, { speciesId: 'diggersby', fastMoveId: 'MUD_SHOT', chargedMoveIds: ['DIG', 'RETURN'] })).not.toThrow();
+    expect(() => buildCombatant(gd, { speciesId: 'melmetal', fastMoveId: 'THUNDER_SHOCK', chargedMoveIds: ['RETURN'] }))
+      .toThrow(new GameDataError('melmetal cannot learn charged move RETURN'));
+  });
+
   it('rejects a move whose kind does not match its slot', () => {
     expect(() => buildCombatant(gd, { speciesId: 'ditto', fastMoveId: 'TRANSFORM', chargedMoveIds: ['STRUGGLE'] }))
       .toThrow(new GameDataError('ditto: fast move TRANSFORM is not a fast move'));

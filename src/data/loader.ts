@@ -146,7 +146,10 @@ function parseSpecies(p: unknown, index: number, moves: ReadonlyMap<string, Move
   if (types.length < 1 || types.length > 2) throw new GameDataError(`${id}: must have 1 or 2 types`);
 
   const fastMoveIds = strArray(p, 'fastMoves', id, true);
-  const chargedMoveIds = strArray(p, 'chargedMoves', id, true);
+  const tags = strArray(p, 'tags', id, false);
+  // PvPoke Pokemon.js:231 adds Return to every shadow-eligible species' pool (purified).
+  // ponytail: skips PvPoke's level-25 CP <= cap gate; no Great League ranking needs it, add it if a cap ever does.
+  const chargedMoveIds = [...strArray(p, 'chargedMoves', id, true), ...(tags.includes('shadoweligible') ? ['RETURN'] : [])];
   const extraChargedMoveIds = strArray(p, 'extraChargedMoves', id, false);
   // Existence only, not kind: the real gamemaster lists TRANSFORM (ditto) and STRUGGLE (magearna) in the
   // fast slot although their energyGain is 0 (PvPoke GameMaster.js:831 classes them "charged") and PvPoke
@@ -184,7 +187,7 @@ function parseSpecies(p: unknown, index: number, moves: ReadonlyMap<string, Move
     chargedMoveIds,
     extraChargedMoveIds,
     eliteMoveIds: strArray(p, 'eliteMoves', id, false),
-    tags: strArray(p, 'tags', id, false),
+    tags,
     nativeStatBuffs: p.nativeStatBuffs === undefined ? [0, 0] : pair(p.nativeStatBuffs, id),
     formChange: rawFormChange === undefined ? null : parseFormChange(rawFormChange, id),
     released: p.released === undefined ? true : bool(p, 'released', id),
